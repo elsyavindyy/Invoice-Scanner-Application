@@ -1,0 +1,57 @@
+<!-- form.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Invoice Data</h1>
+
+        <!-- Tombol Back -->
+        <button id="backBtn" type="button">⬅ Back to Upload</button>
+
+        <form id="dynamicForm"></form>
+    </div>
+
+    <script>
+    const data = JSON.parse(localStorage.getItem("invoice_data"));
+    const form = document.getElementById("dynamicForm");
+    const backBtn = document.getElementById("backBtn");
+
+    // Event tombol back
+    backBtn.addEventListener("click", () => {
+        window.location.href = "index.html";
+    });
+
+    if (!data) {
+        form.innerHTML = "<p>No data found.</p>";
+    } else {
+        for (const key in data) {
+            const value = data[key];
+            
+            if (Array.isArray(value)) {
+                // Kalau list, tampilkan masing-masing item
+                form.innerHTML += `<label>${key}:</label><br>`;
+                value.forEach((item, idx) => {
+                    form.innerHTML += `<input type="text" name="${key}[]" value="${item}" placeholder="${key} item ${idx+1}" /><br>`;
+                });
+                form.innerHTML += `<br>`;
+            } else {
+                // Kalau string biasa
+                form.innerHTML += `
+                    <label>${key}:</label>
+                    <input type="text" name="${key}" value="${value}" placeholder="${key}" />
+                    <br><br>
+                `;
+            }
+        }
+    }
+    </script>
+
+
+</body>
+</html>
